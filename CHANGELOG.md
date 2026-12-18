@@ -2,7 +2,7 @@
 
 ---
 
-## [unreleased] - 2026-11-24
+## [unreleased] - 2026-12-18
 
 ### Fixed:
 
@@ -17,6 +17,7 @@
 ### Refactored:
 
 - Optimized horizontal and certical layouts for form
+- Replace JWT with internal token auth with Quiz MS
 
 ---
 

@@ -33,6 +33,9 @@ return [
     'ms' => [
         'media' => env('MS_MEDIA'),
         'quiz' => env('MS_QUIZ'),
-        'quiz_sync_token' => env('MS_QUIZ_SYNC_TOKEN'),
-    ]
+    ],
+
+    'quiz' => [
+        'internal_token' => env('QUIZ_MS_INTERNAL_TOKEN'),
+    ],
 ];
