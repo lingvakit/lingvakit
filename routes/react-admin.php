@@ -23,6 +23,7 @@ use App\UI\Http\Api\Admin\Controllers\QuestionsGroup\QuestionsGroupUpdateControl
 use App\UI\Http\Api\Admin\Controllers\Quiz\QuizCreateController;
 use App\UI\Http\Api\Admin\Controllers\Quiz\QuizDetailsController;
 use App\UI\Http\Api\Admin\Controllers\Quiz\QuizUpdateController;
+use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'role:admin|teacher|superuser'])
     ->prefix('react/api')
