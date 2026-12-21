@@ -11,6 +11,7 @@ import { SingleChoiceQuestionsFields } from "./SingleChoiceQuestionsFields";
 type Props = {
     form: ReturnType<typeof useQuestionGroupForm>;
     isSavingProgress: boolean;
+    validationErrors?: Record<string, string[]>;
     onSubmit: () => Promise<void>;
     openMediaModal: (target: MediaTarget, type: MediaType) => void;
     openAiModal?: () => void;
@@ -20,6 +21,7 @@ type Props = {
 export function QuestionGroupForm({
     form,
     isSavingProgress,
+    validationErrors,
     onSubmit,
     openMediaModal,
     openAiModal,
@@ -67,6 +69,7 @@ export function QuestionGroupForm({
                                 onChange={form.handlers.changeText}
                                 isRequired={true}
                                 placeholder="Заголовок для группы вопросов или общая тема вопросов"
+                                error={validationErrors?.title}
                             />
 
                             <TextareaField
@@ -76,6 +79,7 @@ export function QuestionGroupForm({
                                 onChange={form.handlers.changeText}
                                 isRequired={false}
                                 placeholder="Подробное объяснение общего задания"
+                                error={validationErrors?.description}
                             />
 
                             <InputRadioField
@@ -95,6 +99,7 @@ export function QuestionGroupForm({
                                     { value: "medium", label: "Средний" },
                                     { value: "large", label: "Большой" },
                                 ]}
+                                error={validationErrors?.["meta.fontSize"]}
                             />
 
                             <InputMediaFiles
@@ -112,6 +117,7 @@ export function QuestionGroupForm({
                 {questionFields && (
                     <SingleChoiceQuestionsFields
                         form={form}
+                        validationErrors={validationErrors}
                         openMediaModal={openMediaModal}
                         openAiModal={openAiModal}
                     />

@@ -8,7 +8,7 @@ import { useMediaModalManager } from "@admin/shared/ui/modal/media/useMediaModal
 import { MediaTarget } from "@admin/shared/ui/modal/media/types";
 import { MediaFile } from "@admin/entities/media/model/types";
 import { QuestionGroup } from "@admin/entities/questionGroup/model/types";
-import { QuestionGroupForm } from "../../create/ui/components/Form/QuestionGroupForm";
+import { QuestionGroupForm } from "./components/Form/QuestionGroupForm";
 
 export function QuestionGroupEditPage() {
     const { quizUuid } = useParams();

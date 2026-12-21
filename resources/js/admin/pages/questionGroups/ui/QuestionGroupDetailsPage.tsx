@@ -3,7 +3,7 @@ import { Link, useLoaderData, useParams } from "react-router-dom";
 import { QuestionGroup } from "@admin/entities/questionGroup/model/types";
 import { questionTypeDictionary } from "@admin/entities/question/model/constants";
 import { Question } from "@admin/entities/question/model/types";
-import QuestionRow from "./components/QuestionRow";
+import QuestionRow from "./components/Table/QuestionRow";
 import { useState } from "react";
 import { usePatchQuestionAnswer } from "@admin/entities/question/model/hooks";
 import { CreateQuestionModal } from "@admin/shared/ui/modal/question/ui/CreateQuestionModal";

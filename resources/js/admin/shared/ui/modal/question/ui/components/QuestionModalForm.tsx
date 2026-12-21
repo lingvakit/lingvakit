@@ -1,7 +1,7 @@
 import { FormEvent } from "react";
 import { InputTextField } from "../../../../form/InputTextField";
 import { InputNumberField } from "../../../../form/InputNumberField";
-import { OptionField } from "@admin/pages/questionGroups/create/ui/components/Form/OptionField";
+import { OptionField } from "@admin/pages/questionGroups/ui/components/Form/OptionField";
 import { useQuestionForm } from "@admin/features/question/model/useQuestionForm";
 
 type Props = {

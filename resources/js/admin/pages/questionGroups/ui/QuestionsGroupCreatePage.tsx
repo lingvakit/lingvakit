@@ -21,7 +21,8 @@ export function QuestionsGroupCreatePage() {
 
     const [isAiModalOpen, setIsAiModalOpen] = useState(false);
 
-    const { execute, isSavingProcess, error } = useCreateQuestionGroup();
+    const { execute, isSavingProcess, error, validationErrors } =
+        useCreateQuestionGroup();
 
     const form = useQuestionGroupForm();
     const ckEditor = useCKEditor();
@@ -42,7 +43,7 @@ export function QuestionsGroupCreatePage() {
             description: form.fields.description,
             orderIndex: null,
             meta: form.fields.meta,
-            questions: form.fields.questions,
+            questions: form.helpers.getFilledQuestions(),
         });
     };
 
@@ -53,15 +54,18 @@ export function QuestionsGroupCreatePage() {
         setIsAiModalOpen(false);
     };
 
-    if (error) {
-        return <>Ошибка: {error}</>;
-    }
-
     return (
         <PageLayout title="Новая группа вопросов">
+            {error && (
+                <div className="alert alert-danger" role="alert">
+                    {error}
+                </div>
+            )}
+
             <QuestionGroupForm
                 form={form}
                 isSavingProgress={isSavingProcess}
+                validationErrors={validationErrors}
                 onSubmit={handleSubmit}
                 openMediaModal={mediaModal.open}
                 openAiModal={() => setIsAiModalOpen(true)}
