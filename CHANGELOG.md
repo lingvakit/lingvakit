@@ -2,6 +2,14 @@
 
 ---
 
+## [3.5.1] - 2026-12-21
+
+### Fixed:
+
+- Improve dynamic question form validation, field management, and component consistency
+
+---
+
 ## [3.5.0] - 2026-12-21
 
 ### Fixed:

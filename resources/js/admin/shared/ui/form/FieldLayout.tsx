@@ -8,7 +8,7 @@ export type FieldLayoutType = "horizontal" | "vertical";
 
 type Props = {
     layout?: FieldLayoutType;
-    label: string;
+    label?: string | null;
     htmlFor?: string;
     labelAs?: "label" | "div";
     group?: "group" | "radiogroup";
@@ -21,7 +21,7 @@ type Props = {
 
 export function FieldLayout({
     layout = "horizontal",
-    label,
+    label = null,
     htmlFor,
     labelAs = "label",
     group,
@@ -40,7 +40,7 @@ export function FieldLayout({
 
     const labelContent = (
         <>
-            {label}
+            {label && label}
             {isRequired && (
                 <span className="text-danger ml-2" aria-hidden="true">
                     *

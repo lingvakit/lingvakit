@@ -4,7 +4,7 @@ import { useFieldControl } from "./useFieldControl";
 import type { FieldErrorValue } from "./validation";
 
 type Props = {
-    label: string;
+    label?: string | null;
     name: string;
     value: string;
     onChange: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -16,7 +16,7 @@ type Props = {
 };
 
 export function InputTextField({
-    label,
+    label = null,
     name,
     value,
     onChange,

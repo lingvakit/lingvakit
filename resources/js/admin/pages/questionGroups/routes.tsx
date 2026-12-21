@@ -1,10 +1,10 @@
 import { RouteObject } from "react-router-dom";
 import { getQuiz } from "@admin/entities/quiz/queries/getQuiz";
 import { BreadcrumbHandle } from "@admin/shared/ui/breadcrumbs/types";
-import { QuestionsGroupCreatePage } from "./create/ui/QuestionsGroupCreatePage";
-import QuestionGroupDetailsPage from "./details/ui/QuestionGroupDetailsPage";
+import { QuestionsGroupCreatePage } from "./ui/QuestionsGroupCreatePage";
 import { getQuestionGroup } from "@admin/entities/questionGroup/api/queries/getQuestionGroup";
-import { QuestionGroupEditPage } from "./edit/ui/QuestionGroupEditPage";
+import { QuestionGroupEditPage } from "./ui/QuestionGroupEditPage";
+import QuestionGroupDetailsPage from "./ui/QuestionGroupDetailsPage";
 
 export const questionGroupRoutes: RouteObject[] = [
     {
