@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Application\Ai\Handlers\GenerateQuizQuestionsHandler;
+use App\Application\Ai\Handlers\GenerateQuizQuestionsHandlerInterface;
 use App\Application\Course\Handlers\CreateCourseHandler;
 use App\Application\Course\Handlers\CreateCourseHandlerInterface;
 use App\Application\Course\Handlers\ShowCourseHandler;
@@ -154,6 +156,11 @@ class ApplicationServiceProvider extends ServiceProvider
         $this->app->bind(
             abstract: PatchQuestionAnswerHandlerInterface::class,
             concrete: PatchQuestionAnswerHandler::class
+        );
+
+        $this->app->bind(
+            abstract: GenerateQuizQuestionsHandlerInterface::class,
+            concrete: GenerateQuizQuestionsHandler::class,
         );
     }
 }

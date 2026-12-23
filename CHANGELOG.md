@@ -2,6 +2,15 @@
 
 ---
 
+## [3.6.0] - 2026-12-23
+
+### Added:
+
+- Implement M2M authentication via X-Internal-Token header
+- Add BFF proxy endpoint POST /react/api/ai/generateQuizQuestions for AI MS
+
+---
+
 ## [3.5.1] - 2026-12-21
 
 ### Fixed:

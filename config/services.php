@@ -31,11 +31,17 @@ return [
     ],
 
     'ms' => [
-        'media' => env('MS_MEDIA'),
-        'quiz' => env('MS_QUIZ'),
+        'ai' => env('MS_AI', '/ms/ai'),
+        'media' => env('MS_MEDIA', '/ms/media'),
+        'quiz' => env('MS_QUIZ', '/ms/quiz'),
     ],
 
     'quiz' => [
         'internal_token' => env('QUIZ_MS_INTERNAL_TOKEN'),
+    ],
+
+    'ai' => [
+        'internal_token' => env('AI_MS_INTERNAL_TOKEN'),
+        'timeout' => (int) env('AI_MS_TIMEOUT', 65),
     ],
 ];
