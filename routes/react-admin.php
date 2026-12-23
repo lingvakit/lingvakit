@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use App\UI\Http\Api\Admin\Controllers\Ai\GenerateQuizQuestionsController;
 use App\UI\Http\Api\Admin\Controllers\Category\CategoryListController;
 use App\UI\Http\Api\Admin\Controllers\Course\CourseCreateController;
 use App\UI\Http\Api\Admin\Controllers\Course\CourseListController;
@@ -29,6 +30,11 @@ Route::middleware(['web', 'auth', 'role:admin|teacher|superuser'])
     ->prefix('react/api')
     ->name('react.')
     ->group(function () {
+        Route::prefix('ai')->name('ai.')->group(function (): void {
+            Route::post('generateQuizQuestions', GenerateQuizQuestionsController::class)
+                ->name('ai.generateQuizQuestions');
+        });
+
         Route::prefix('media')->name('media.')->group(function (): void {
             Route::get('/', MediaFileListController::class)
                 ->name('index');
