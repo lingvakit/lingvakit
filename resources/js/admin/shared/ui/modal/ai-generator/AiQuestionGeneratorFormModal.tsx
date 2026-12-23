@@ -3,14 +3,11 @@ import { FormEvent, useEffect } from "react";
 import { InputTextField } from "../../form/InputTextField";
 import { InputNumberField } from "../../form/InputNumberField";
 import { TextareaField } from "../../form/TextareaField";
+import { FieldLayout } from "../../form/FieldLayout";
 import { useAiQuestionForm } from "../../../hooks/useAiQuestionForm";
-import { useAiGenerateMessage } from "@admin/entities/ai/model/hooks";
+import { useAiGenerateQuizQuestions } from "@admin/entities/ai/model/hooks";
+import { AiPersonaRole, ChineseLevel } from "@admin/entities/ai/model/types";
 import { AiGeneratedQuestionsGroupPayload } from "@admin/entities/questionGroup/model/types";
-import {
-    getQuizSystemPrompt,
-    getQuizUserPrompt,
-    parseAiQuizResponse,
-} from "@admin/features/questionGroup/utils/ai-quiz-helpers";
 
 type Props = {
     theme: string;
@@ -18,6 +15,21 @@ type Props = {
     onClose: () => void;
     onSuccess: (data: AiGeneratedQuestionsGroupPayload) => void;
 };
+
+const LEVEL_OPTIONS: Array<{ value: ChineseLevel; label: string }> = [
+    { value: "hskk_1_2", label: "HSKK 1-2 Начальный" },
+    { value: "hskk_3_4", label: "HSKK 3-4 Средний" },
+    { value: "hsk_1", label: "HSK 1" },
+    { value: "hsk_2", label: "HSK 2" },
+    { value: "hsk_3", label: "HSK 3" },
+    { value: "hsk_4", label: "HSK 4" },
+];
+
+const ROLE_OPTIONS: Array<{ value: AiPersonaRole; label: string }> = [
+    { value: "methodologist", label: "Методист" },
+    { value: "teacher", label: "Преподаватель" },
+    { value: "student", label: "Ученик" },
+];
 
 export function AiQuestionGeneratorFormModal({
     theme,
@@ -29,37 +41,29 @@ export function AiQuestionGeneratorFormModal({
 
     useEffect(() => {
         form.setFieldValue("theme", theme);
-    }, [theme]);
+    }, [theme, form.setFieldValue]);
 
-    const { execute, isProcessing } = useAiGenerateMessage();
+    const { execute, isProcessing, error } = useAiGenerateQuizQuestions();
 
     const handleSubmit = async (
         e: FormEvent<HTMLFormElement>,
     ): Promise<void> => {
         e.preventDefault();
 
-        try {
-            const systemPrompt = getQuizSystemPrompt();
-            const userPrompt = getQuizUserPrompt(
-                form.fields.theme,
-                form.fields.description,
-                form.fields.questionsQty,
-                form.fields.questionOptionsQty,
-            );
+        const trimmedInstructions = form.fields.additionalInstructions.trim();
 
-            const response = await execute({
-                messages: [
-                    { content: systemPrompt, role: "system" },
-                    { content: userPrompt, role: "user" },
-                ],
-            });
+        const data = await execute({
+            theme: form.fields.theme,
+            level: form.fields.level,
+            role: form.fields.role,
+            additionalInstructions:
+                trimmedInstructions !== "" ? trimmedInstructions : null,
+            questionsQty: form.fields.questionsQty,
+            questionOptionsQty: form.fields.questionOptionsQty,
+        });
 
-            if (response) {
-                const data = parseAiQuizResponse(response);
-                onSuccess(data);
-            }
-        } catch (error) {
-            console.error("Failed to parse AI response:", error);
+        if (data) {
+            onSuccess(data);
         }
     };
 
@@ -70,6 +74,12 @@ export function AiQuestionGeneratorFormModal({
             onClose={onClose}
         >
             <form className="form-horizontal" onSubmit={handleSubmit}>
+                {error && (
+                    <div className="alert alert-danger" role="alert">
+                        {error}
+                    </div>
+                )}
+
                 <InputTextField
                     label="Тематика вопросов"
                     name="theme"
@@ -80,12 +90,56 @@ export function AiQuestionGeneratorFormModal({
                     isVertical={true}
                 />
 
+                <FieldLayout
+                    layout="vertical"
+                    label="Уровень"
+                    htmlFor="ai-quiz-level"
+                    isRequired={true}
+                >
+                    <select
+                        id="ai-quiz-level"
+                        name="level"
+                        className="custom-select form-control"
+                        value={form.fields.level}
+                        onChange={form.handlers.changeText}
+                        required
+                    >
+                        {LEVEL_OPTIONS.map((option) => (
+                            <option key={option.value} value={option.value}>
+                                {option.label}
+                            </option>
+                        ))}
+                    </select>
+                </FieldLayout>
+
+                <FieldLayout
+                    layout="vertical"
+                    label="Роль ИИ"
+                    htmlFor="ai-quiz-role"
+                    isRequired={true}
+                >
+                    <select
+                        id="ai-quiz-role"
+                        name="role"
+                        className="custom-select form-control"
+                        value={form.fields.role}
+                        onChange={form.handlers.changeText}
+                        required
+                    >
+                        {ROLE_OPTIONS.map((option) => (
+                            <option key={option.value} value={option.value}>
+                                {option.label}
+                            </option>
+                        ))}
+                    </select>
+                </FieldLayout>
+
                 <TextareaField
-                    label="Детальное описание задания для ИИ"
-                    name="description"
-                    value={form.fields.description}
+                    label="Дополнительные инструкции для ИИ"
+                    name="additionalInstructions"
+                    value={form.fields.additionalInstructions}
                     onChange={form.handlers.changeText}
-                    placeholder="Опишите подробное задание для более точной генерации вопросов (не обязательное поле)"
+                    placeholder="Например: сделай акцент на грамматике HSK 2, упрости формулировки предложений (необязательно)"
                     isVertical={true}
                 />
 

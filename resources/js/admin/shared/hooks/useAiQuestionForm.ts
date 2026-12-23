@@ -1,8 +1,11 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useCallback, useState } from "react";
+import { AiPersonaRole, ChineseLevel } from "@admin/entities/ai/model/types";
 
 type FormValues = {
     theme: string;
-    description: string;
+    level: ChineseLevel;
+    role: AiPersonaRole;
+    additionalInstructions: string;
     questionsQty: number;
     questionOptionsQty: number;
 };
@@ -10,7 +13,9 @@ type FormValues = {
 export function useAiQuestionForm(initial?: Partial<FormValues>) {
     const [form, setForm] = useState<FormValues>({
         theme: initial?.theme ?? "",
-        description: initial?.description ?? "",
+        level: initial?.level ?? "hsk_1",
+        role: initial?.role ?? "methodologist",
+        additionalInstructions: initial?.additionalInstructions ?? "",
         questionsQty: initial?.questionsQty ?? 3,
         questionOptionsQty: initial?.questionOptionsQty ?? 4,
     });
@@ -39,12 +44,12 @@ export function useAiQuestionForm(initial?: Partial<FormValues>) {
         }));
     };
 
-    const setFieldValue = (
-        name: keyof FormValues,
-        value: string | number,
-    ): void => {
-        setForm((prev) => ({ ...prev, [name]: value }));
-    };
+    const setFieldValue = useCallback(
+        <K extends keyof FormValues>(name: K, value: FormValues[K]): void => {
+            setForm((prev) => ({ ...prev, [name]: value }));
+        },
+        [],
+    );
 
     return {
         fields: form,
