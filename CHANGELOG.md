@@ -2,6 +2,14 @@
 
 ---
 
+## [3.7.0] - 2026-12-23
+
+### Changed:
+
+- Update AiQuestionGeneratorFormModal to use structured API and add level/role fields
+
+---
+
 ## [3.6.0] - 2026-12-23
 
 ### Added:
